@@ -94,8 +94,8 @@ query_data
 #>   AH104765 | mm9.SwissRegulon_human_and_mouse.RData                
 #>   AH104766 | mm8.CTCFBSDB.CTCF_predicted_mouse.RData
 # Get the list of data providers
-query_data$dataprovider %>% table()
-#> .
+table(query_data$dataprovider)
+#> 
 #>           CIS-BP     CTCFBSDB 2.0 ENCODE SCREEN v3     HOCOMOCO v11 
 #>                6               12                2                6 
 #>      JASPAR 2022       Jolma 2013     SwissRegulon 
@@ -214,8 +214,8 @@ chromosomes:
 
 ``` r
 suppressMessages(library(GenomeInfoDb)) # for keepStandardChromosomes()
-CTCF_hg38_all <- CTCF_hg38_all %>% keepStandardChromosomes() %>% sort()
-CTCF_hg38 <- CTCF_hg38 %>% keepStandardChromosomes() %>% sort()
+CTCF_hg38_all <- sort(keepStandardChromosomes(CTCF_hg38_all))
+CTCF_hg38 <- sort(keepStandardChromosomes(CTCF_hg38))
 ```
 
 Save the data in a BED file, if needed. `rtracklayer::export()` converts
@@ -303,9 +303,9 @@ cutoff filtering, yields the number of CTCF sites comparable to
 previously reported.
 
 ``` r
-print(paste("Number of CTCF_hg38 motifs at the 1e-6 threshold AND reduced:", length(CTCF_hg38_filtered %>% reduce())))
+print(paste("Number of CTCF_hg38 motifs at the 1e-6 threshold AND reduced:", length(reduce(CTCF_hg38_filtered))))
 #> [1] "Number of CTCF_hg38 motifs at the 1e-6 threshold AND reduced: 21652"
-print(paste("Number of CTCF_hg38_all motifs at the 1e-6 threshold AND reduced:", length(CTCF_hg38_all_filtered %>% reduce())))
+print(paste("Number of CTCF_hg38_all motifs at the 1e-6 threshold AND reduced:", length(reduce(CTCF_hg38_all_filtered))))
 #> [1] "Number of CTCF_hg38_all motifs at the 1e-6 threshold AND reduced: 63572"
 ```
 
