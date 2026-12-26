@@ -4,8 +4,11 @@
 \name{hg19.MA0139.1}
 \alias{hg19.MA0139.1}
 \title{hg19.MA0139.1}
+\format{
+A GRanges object, AnnotationHub ID "AH104738"
+}
 \description{
-hg19 CTCF motifs detected using MA0139.1 PWM matrix from https://jaspar.genereg.net/,
+hg19 CTCF motifs detected using MA0139.1 PWM matrix from https://jaspar.elixir.no/,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.
 }
 \author{

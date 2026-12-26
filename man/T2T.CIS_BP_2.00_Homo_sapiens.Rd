@@ -4,8 +4,11 @@
 \name{T2T.CIS_BP_2.00_Homo_sapiens}
 \alias{T2T.CIS_BP_2.00_Homo_sapiens}
 \title{T2T.CIS_BP_2.00_Homo_sapiens}
+\format{
+A GRanges object, AnnotationHub ID "AH104716"
+}
 \description{
-T2T CTCF motifs detected using human PWM matrices from http://cisbp.ccbr.utoronto.ca/,
+T2T CTCF motifs detected using human PWM matrices from https://cisbp.ccbr.utoronto.ca/,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.
 }
 \author{

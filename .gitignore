@@ -9,3 +9,12 @@ inst/doc
 /Meta/
 dev/
 docs
+# Local files, not part of the package
+.ssh/
+/CTCF/
+/CisBP_*/
+*.bed
+/README_memes.md
+/man/figures/excluderanges_*
+*.tar.gz
+*.Rcheck/

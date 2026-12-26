@@ -4,6 +4,9 @@
 \name{mm10.SwissRegulon_human_and_mouse}
 \alias{mm10.SwissRegulon_human_and_mouse}
 \title{mm10.SwissRegulon_human_and_mouse}
+\format{
+A GRanges object, AnnotationHub ID "AH104757"
+}
 \description{
 mm10 CTCF motifs detected using PWM matrices from https://swissregulon.unibas.ch/sr/,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.

@@ -4,6 +4,9 @@
 \name{hg38.SCREEN.GRCh38_CTCF}
 \alias{hg38.SCREEN.GRCh38_CTCF}
 \title{hg38.SCREEN.GRCh38_CTCF}
+\format{
+A GRanges object, AnnotationHub ID "AH104730"
+}
 \description{
 hg38 CTCF-bound human cis-regulatory elements from https://screen.encodeproject.org/.
 Derived from experimentally obtained data.

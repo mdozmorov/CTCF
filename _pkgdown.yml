@@ -1,0 +1,28 @@
+url: https://dozmorovlab.github.io/CTCF/
+template:
+  bootstrap: 5
+reference:
+- title: Human, T2T
+  contents:
+  - matches("^T2T\\.")
+- title: Human, hg38
+  contents:
+  - matches("^hg38\\.")
+- title: Human, hg19
+  contents:
+  - matches("^hg19\\.")
+- title: Human, hg18
+  contents:
+  - matches("^hg18\\.")
+- title: Mouse, mm39
+  contents:
+  - matches("^mm39\\.")
+- title: Mouse, mm10
+  contents:
+  - matches("^mm10\\.")
+- title: Mouse, mm9
+  contents:
+  - matches("^mm9\\.")
+- title: Mouse, mm8
+  contents:
+  - matches("^mm8\\.")

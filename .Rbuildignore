@@ -9,3 +9,12 @@
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^\.ssh$
+^CTCF$
+^CisBP_.*$
+^.*\.bed$
+^README_memes\.md$
+^NOTES\.md$
+^man/figures/excluderanges_.*$
+^.*\.Rcheck$
+^.*\.tar\.gz$

@@ -119,18 +119,22 @@
 ### Download and Process https://screen.encodeproject.org/ data
 # https://github.com/dozmorovlab/CTCF.dev/blob/main/02_EDA_SCREEN.Rmd
 
+library(tidyverse)
+library(GenomicRanges)
+library(rtracklayer)
+
 # Project folder path
 dir_project <- "/Users/mdozmorov/Documents/Work/GitHub/CTCF.dev"
 # Input files
 # Human CTCF-bound cCRE (hg38)
 fileNameIn1 <- file.path(dir_project, "data/GRCh38-CTCF.bed")
 if (!file.exists(fileNameIn1)) {
-  download.file("https://api.wenglab.org/screen_v13/fdownloads/cCREs/GRCh38-CTCF.bed", fileNameIn1)
+  download.file("https://downloads.wenglab.org/cCREs/GRCh38-CTCF.bed", fileNameIn1)
 }
 # Mouse CTCF-bound cCRE (mm10)
 fileNameIn2 <- file.path(dir_project, "data/mm10-CTCF.bed")
 if (!file.exists(fileNameIn2)) {
-  download.file("https://api.wenglab.org/screen_v13/fdownloads/cCREs/mm10-CTCF.bed", fileNameIn2)
+  download.file("https://downloads.wenglab.org/cCREs/mm10-CTCF.bed", fileNameIn2)
 }
 # Output files
 fileNameOut1 <- file.path(dir_project, "RData", "hg38.SCREEN.GRCh38_CTCF.RData")
@@ -140,8 +144,10 @@ mtx_human <- read_tsv(fileNameIn1, col_names = FALSE)
 mtx_mouse <- read_tsv(fileNameIn2, col_names = FALSE)
 # Function to convert SCREEN data to GRanges
 mtx_to_gr <- function(mtx = mtx_human, genome_id = "hg38") {
+  # BED starts are 0-based, GRanges starts are 1-based. The objects currently in
+  # AnnotationHub (AH104730, AH104756) were created without this +1 correction
   gr <- GRanges(seqnames = mtx$X1,
-                IRanges(start = mtx$X2,
+                IRanges(start = mtx$X2 + 1,
                         end = mtx$X3))
 
   gr$ID1 <- mtx$X4
@@ -202,6 +208,9 @@ fileNameOut5 <- file.path(dir_project, "RData", "mm9.CTCFBSDB.CTCF_predicted_mou
 fileNameOut6 <- file.path(dir_project, "RData", "mm10.CTCFBSDB.CTCF_predicted_mouse.RData")
 # Read in data
 mtx <- read_tsv(fileNameIn1)
+# Separate human and mouse sites
+mtx_human <- mtx[mtx$Species == "Human", ]
+mtx_mouse <- mtx[mtx$Species == "Mouse", ]
 # Function to convert CTCFBSDB data to GRanges
 mtx_to_gr <- function(mtx = mtx_human, genome_id = "hg19") {
   gr <- GRanges(seqnames = sapply(mtx$`Chromosome Location`, function(x) strsplit(x, ":|-")[[1]][1]),
@@ -348,7 +357,9 @@ combine_fimo <- function(motif = "SwissRegulon_human_and_mouse", genome_id = "T2
     }
     # Assign seqinfo data
     seqlengths(ctcfGR) <- chrom_data$SequenceLength
-    isCircular(ctcfGR) <- ifelse(is.na(chrom_data$circular), FALSE, TRUE)
+    # The T2T objects currently in AnnotationHub (AH104716-AH104722) were created
+    # with all chromosomes incorrectly flagged as circular
+    isCircular(ctcfGR) <- !is.na(chrom_data$circular) & chrom_data$circular
     genome(ctcfGR)     <- "GCA_009914755.4"
   } else {
     # Get chromosome info and match it to the chromosome order in ctcfBED

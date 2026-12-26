@@ -1,3 +1,26 @@
+# CTCF 0.99.15 (2026-12-25)
+- Data issues documented in the README, section "Caveats": circular chromosome
+  flags in T2T objects, start coordinates in SCREEN objects, descriptions and
+  missing strand in CTCFBSDB objects
+- Fix `make-data.R`: SCREEN 0-based starts, T2T circularity, species separation
+  in CTCFBSDB data
+- Fix names and descriptions of 10 mouse objects in the man pages, add
+  AnnotationHub IDs to all man pages
+- Fix swapped CTCFBSDB descriptions in the metadata and counts in the summary table
+- Fix BED export example, use `rtracklayer::export()`
+- Fix proportions of overlapping CTCF sites, now calculated on filtered data
+- Replace outdated links, including the Google Drive source link
+- Update DESCRIPTION, README, vignette, citation, GitHub Actions, and website
+
+# CTCF 0.99.14 (2025-12-31)
+- Remove plyranges from the vignette and Suggests
+
+# CTCF 0.99.13 (2025-12-10)
+- Fix plyranges error in the vignette
+
+# CTCF 0.99.12 (2025-07-29)
+- Add GenomeInfoDb to Suggests
+
 # CTCF 0.99.11 (2022-12-24)
 - Update README and vignette, creating IGV session XML
 

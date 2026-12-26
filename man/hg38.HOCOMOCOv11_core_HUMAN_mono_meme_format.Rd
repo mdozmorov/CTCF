@@ -4,6 +4,9 @@
 \name{hg38.HOCOMOCOv11_core_HUMAN_mono_meme_format}
 \alias{hg38.HOCOMOCOv11_core_HUMAN_mono_meme_format}
 \title{hg38.HOCOMOCOv11_core_HUMAN_mono_meme_format}
+\format{
+A GRanges object, AnnotationHub ID "AH104726"
+}
 \description{
 hg38 CTCF motifs detected using human PWM matrices from https://hocomoco11.autosome.org/,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.

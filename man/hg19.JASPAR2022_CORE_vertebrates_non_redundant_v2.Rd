@@ -4,8 +4,11 @@
 \name{hg19.JASPAR2022_CORE_vertebrates_non_redundant_v2}
 \alias{hg19.JASPAR2022_CORE_vertebrates_non_redundant_v2}
 \title{hg19.JASPAR2022_CORE_vertebrates_non_redundant_v2}
+\format{
+A GRanges object, AnnotationHub ID "AH104736"
+}
 \description{
-hg19 CTCF motifs detected using human PWM matrices from https://jaspar.genereg.net/,
+hg19 CTCF motifs detected using human PWM matrices from https://jaspar.elixir.no/,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.
 }
 \author{

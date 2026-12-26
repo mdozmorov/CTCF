@@ -4,6 +4,9 @@
 \name{T2T.CTCFBSDB_PWM}
 \alias{T2T.CTCFBSDB_PWM}
 \title{T2T.CTCFBSDB_PWM}
+\format{
+A GRanges object, AnnotationHub ID "AH104717"
+}
 \description{
 T2T CTCF motifs detected using PWM matrices from https://insulatordb.uthsc.edu/,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.

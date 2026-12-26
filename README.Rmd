@@ -17,54 +17,59 @@ knitr::opts_chunk$set(
 
 # CTCF
 
-[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) 
-<!-- [![BioC status](http://www.bioconductor.org/shields/build/release/bioc/CTCF.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/CTCF) [![R-CMD-check-bioc](https://github.com/mdozmorov/CTCF/actions/workflows/R-CMD-check-bioc.yaml/badge.svg)](https://github.com/mdozmorov/CTCF/actions/workflows/R-CMD-check-bioc.yaml) -->
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
+[![R-CMD-check-bioc](https://github.com/mdozmorov/CTCF/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/mdozmorov/CTCF/actions/workflows/check-bioc.yml)
+[![DOI](https://img.shields.io/badge/DOI-10.1093%2Fbioadv%2Fvbac097-blue.svg)](https://doi.org/10.1093/bioadv/vbac097)
 
-`r BiocStyle::Biocpkg('CTCF')` defines an AnnotationHub resource representing genomic coordinates 
-of [FIMO](https://meme-suite.org/meme/doc/fimo.html)-predicted CTCF binding 
-sites for human and mouse genomes, including the 
-[Telomere-to-Telomere](https://github.com/marbl/CHM13) and [mm39](http://genomeref.blogspot.com/2020/07/grcm39-new-mouse-reference-genome.html)
-genome assemblies. It also includes experimentally defined CTCF-bound 
-cis-regulatory elements from [ENCODE SCREEN](https://screen.encodeproject.org/).
+[CTCF](https://bioconductor.org/packages/CTCF) is a Bioconductor data package with 
+genomic coordinates of CTCF binding sites in human (hg18, hg19, hg38, 
+[T2T](https://github.com/marbl/CHM13)) and mouse (mm8, mm9, mm10, 
+[mm39](https://genomeref.blogspot.com/2020/07/grcm39-new-mouse-reference-genome.html)) 
+genome assemblies. The 51 GRanges objects are available via AnnotationHub and include:
 
-TL;DR - for human hg38 genome assembly, use `hg38.MA0139.1.RData` ("AH104729"). 
-For mouse mm10 genome assembly, use `mm10.MA0139.1.RData` ("AH104755").
-For [ENCODE SCREEN](https://screen.encodeproject.org/) data, use 
-`hg38.SCREEN.GRCh38_CTCF.RData` ("AH104730") or `mm10.SCREEN.mm10_CTCF.RData`
-("AH104756") objects.
+- **Predicted CTCF sites with strand orientation**, detected by 
+[FIMO](https://meme-suite.org/meme/doc/fimo.html) using position weight matrices 
+(PWMs) from six databases. Include motif name, score, p-value, q-value, and the 
+motif sequence.
+- **CTCF-bound cis-regulatory elements** from [ENCODE SCREEN](https://screen.encodeproject.org/), 
+experimentally defined, without orientation.
+- **Predicted CTCF sites from [CTCFBSDB](https://insulatordb.uthsc.edu/)**, without orientation.
 
-The CTCF GRanges are named as `<assembly>.<Database>`. The FIMO-predicted data
-includes extra columns with motif name, score, p-value, q-value, and the motif 
-sequence.
+See the [package website](https://dozmorovlab.github.io/CTCF/) for documentation 
+and [Caveats](#caveats) for known issues.
 
-<!--
-**Please, note that the updated CTCF objects will be available in 
-Bioconductor/AnnotationHub 3.16.** To test the following code, use the 
-`bioconductor::devel` Docker image. Run:
-```{bash eval=FALSE}
-docker run -e PASSWORD=password -p 8787:8787 -d --rm -v $(pwd):/home/rstudio bioconductor/bioconductor_docker:devel
+## Quick start
+
+```{r quick-start, eval=FALSE}
+library(AnnotationHub)
+library(GenomicRanges)
+ah <- AnnotationHub()
+# CTCF sites in hg38 detected using the JASPAR MA0139.1 matrix
+CTCF_hg38 <- ah[["AH104729"]]
+# Keep high-confidence sites
+CTCF_hg38 <- CTCF_hg38[CTCF_hg38$pvalue < 1e-6]
 ```
-Open http://localhost:8787 and login using `rstudio/password` credentials.
--->
+
+Recommended objects, named as `<assembly>.<Database>`:
+
+| Genome | CTCF sites, JASPAR MA0139.1 | ENCODE SCREEN |
+|:-------|:----------------------------|:--------------|
+| hg38   | `hg38.MA0139.1` ("AH104729") | `hg38.SCREEN.GRCh38_CTCF` ("AH104730") |
+| T2T    | `T2T.MA0139.1` ("AH104721")  | |
+| mm10   | `mm10.MA0139.1` ("AH104755") | `mm10.SCREEN.mm10_CTCF` ("AH104756") |
+| mm39   | `mm39.MA0139.1` ("AH104747") | |
 
 ## Installation instructions
 
-[Install](https://www.bioconductor.org/install/#install-R) the latest 
-release of R, then get the latest version of Bioconductor by starting R and 
-entering the commands:
+[Install](https://bioconductor.org/install/) the latest release of R and 
+Bioconductor, then install the required packages:
 
-```{r 'install1', eval = TRUE, message=FALSE, warning=FALSE}
-# if (!require("BiocManager", quietly = TRUE))
-#     install.packages("BiocManager")
-# BiocManager::install(version = "3.16")
-```
-
-Then, install additional packages using the following code:
-
-```{r 'install2', eval = TRUE, message=FALSE, warning=FALSE}
-# BiocManager::install("AnnotationHub", update = FALSE) 
-# BiocManager::install("GenomicRanges", update = FALSE)
-# BiocManager::install("plyranges", update = FALSE)
+```{r install, eval=FALSE}
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install(c("AnnotationHub", "GenomicRanges", "GenomeInfoDb", "rtracklayer"))
+# Optional, documentation of the CTCF objects
+BiocManager::install("CTCF")
 ```
 
 ## Example
@@ -90,15 +95,15 @@ subset(query_data, species == "Homo sapiens" &
 ```
 
 The `hg38.JASPAR2022_CORE_vertebrates_non_redundant_v2` object contains 
-CTCF sites detected using the
-[all three CTCF PWMs](https://jaspar.genereg.net/search?q=CTCF&collection=all&tax_group=all&tax_id=9606&type=all&class=all&family=all&version=all). To retrieve, we'll use:
+CTCF sites detected using
+[all three CTCF PWMs](https://jaspar.elixir.no/search?q=CTCF&collection=all&tax_group=all&tax_id=9606&type=all&class=all&family=all&version=all). To retrieve, we'll use:
 ```{r}
 # hg38.JASPAR2022_CORE_vertebrates_non_redundant_v2
 CTCF_hg38_all <- query_data[["AH104727"]]
 CTCF_hg38_all
 ```
 The `hg38.MA0139.1` object contains CTCF sites detected using the most
-popular [MA0139.1](https://jaspar.genereg.net/matrix/MA0139.1/) CTCF PWM. 
+popular [MA0139.1](https://jaspar.elixir.no/matrix/MA0139.1/) CTCF PWM. 
 To retrieve:
 
 ```{r}
@@ -107,29 +112,23 @@ CTCF_hg38 <- query_data[["AH104729"]]
 CTCF_hg38
 ```
 
-It is always advisable to sort GRanges objects and keep standard chromsomes:
+It is always advisable to sort GRanges objects and keep standard chromosomes:
 
 ```{r}
-suppressMessages(library(plyranges))
+suppressMessages(library(GenomeInfoDb)) # for keepStandardChromosomes()
 CTCF_hg38_all <- CTCF_hg38_all %>% keepStandardChromosomes() %>% sort()
 CTCF_hg38 <- CTCF_hg38 %>% keepStandardChromosomes() %>% sort()
 ```
 
-Save the data in a BED file, if needed.
+Save the data in a BED file, if needed. `rtracklayer::export()` converts 1-based
+GRanges coordinates to the 0-based starts required by the BED format.
 
 ```{r eval=FALSE}
-# Note that rtracklayer::import and rtracklayer::export perform unexplained
-# start coordinate conversion, likely related to 0- and 1-based coordinate
-# system. We recommend converting GRanges to a data frame and save tab-separated
-write.table(CTCF_hg38_all %>% sort() %>% as.data.frame(), 
-            file = "CTCF_hg38_all.bed",
-            sep = "\t", row.names = FALSE, col.names = FALSE, quote = FALSE)
-write.table(CTCF_hg38 %>% sort() %>% as.data.frame(), 
-            file = "CTCF_hg38.bed",
-            sep = "\t", row.names = FALSE, col.names = FALSE, quote = FALSE)
+rtracklayer::export(CTCF_hg38_all, "CTCF_hg38_all.bed")
+rtracklayer::export(CTCF_hg38, "CTCF_hg38.bed")
 ```
 
-Create an [IGV](https://software.broadinstitute.org/software/igv/)
+Create an [IGV](https://igv.org/doc/desktop/)
 XML session file out of the saved BED files using the `r BiocStyle::Biocpkg('tracktables')`
 package. See `vignette("tracktables", package = "tracktables")` for more details.
 
@@ -171,32 +170,28 @@ To filter the GRanges object and keep high-confidence CTCF sites, use:
 # Check length before filtering
 print(paste("Number of CTCF motifs at the default 1e-4 threshold:", length(CTCF_hg38)))
 # Filter and check length after filtering
-CTCF_hg38_filtered <- CTCF_hg38 %>% plyranges::filter(pvalue < 1e-6)
+CTCF_hg38_filtered <- CTCF_hg38[CTCF_hg38$pvalue < 1e-6]
 print(paste("Number of CTCF motifs at the 1e-6 threshold:", length(CTCF_hg38_filtered)))
 # Similarly, filter
-CTCF_hg38_all_filtered <- CTCF_hg38_all %>% plyranges::filter(pvalue < 1e-6)
+CTCF_hg38_all_filtered <- CTCF_hg38_all[CTCF_hg38_all$pvalue < 1e-6]
 ```
 
 Given some databases provide multiple CTCF PWMs, one CTCF site may be detected 
-multiple times resulting in overlapping CTCF sites. For example, the proportion
-of overlapping CTCF sites in the `CTCF_hg38_all_filtered` object containing CTCF
-sites detected by three matrices nearly 40%:
+multiple times resulting in overlapping CTCF sites. For example, about 27% of 
+CTCF sites in the `CTCF_hg38_all_filtered` object, detected by three matrices, 
+overlap another site:
 
 ```{r}
-# Proportion of overlapping enrtries
-tmp <- findOverlaps(CTCF_hg38_all, CTCF_hg38_all)
-prop_overlap <- sort(table(queryHits(tmp)) %>% table(), decreasing = TRUE)
-sum(prop_overlap[which(names(prop_overlap) != "1")]) / length(CTCF_hg38_all)
+# Proportion of overlapping entries
+mean(countOverlaps(CTCF_hg38_all_filtered, CTCF_hg38_all_filtered) > 1)
 ```
 
 The proportion of overlapping CTCF sites in the `CTCF_hg38_filtered` object
-containing CTCF sites detected by the [MA0139.1](https://jaspar.genereg.net/matrix/MA0139.1/) 
-matrix is less than 2.5%
+containing CTCF sites detected by the [MA0139.1](https://jaspar.elixir.no/matrix/MA0139.1/) 
+matrix is less than 0.1%:
 
 ```{r}
-tmp <- findOverlaps(CTCF_hg38, CTCF_hg38)
-prop_overlap <- sort(table(queryHits(tmp)) %>% table(), decreasing = TRUE)
-sum(prop_overlap[which(names(prop_overlap) != "1")]) / length(CTCF_hg38)
+mean(countOverlaps(CTCF_hg38_filtered, CTCF_hg38_filtered) > 1)
 ```
 
 Reducing them (merging overlapping CTCF sites), combined with 1E-6 cutoff 
@@ -212,7 +207,7 @@ CTCF binding motifs were shown to be functionally and structurally different fro
 those with single CTCF motifs. We provide non-reduced CTCF data and advise 
 considering overlap of CTCF sites depending on the study's goal. 
 
-# liftOver of CTCF coordinates
+## liftOver of CTCF coordinates
 
 As genome assemblies for model organisms continue to improve, CTCF sites for 
 previous genome assemblies become obsolete. Typically, the actual genome 
@@ -227,7 +222,7 @@ available for hg18 and mm8 genome assemblies.
 To investigate whether liftOver of CTCF sites from older genome assemblies is
 a viable option, we tested for overlap between CTCF sites directly detected in
 specific genome assemblies with those lifted over. We detected CTCF sites using
-the [MA0139.1](https://jaspar.genereg.net/matrix/MA0139.1/) PWM from JASPAR 2022 
+the [MA0139.1](https://jaspar.elixir.no/matrix/MA0139.1/) PWM from JASPAR 2022 
 database in hg18, hg19, hg38, and T2T genome assemblies and converted their 
 genomic coordinates using the corresponding liftOver chains 
 ([download_liftOver.sh](https://github.com/dozmorovlab/CTCF.dev/blob/main/scripts/download_liftOver.sh) 
@@ -235,7 +230,7 @@ and [convert_liftOver.sh](https://github.com/dozmorovlab/CTCF.dev/blob/main/scri
 scripts). We observed high Jaccard overlap among CTCF sites detected in the 
 original genome assemblies or lifted over. 
 
-**Jaccard overlaps among CTCF binding sites detected in the original and liftOver human genome assemblies.** CTCF sites were detected using JASPAR 2022 MA0139.1 PWM. The correlogram was clustered using Euclidean distance and Ward.D clustering . White-red gradient indicate low-to-high Jaccard overlaps. Jaccard values are shown in the corresponding cells.
+**Jaccard overlaps among CTCF binding sites detected in the original and liftOver human genome assemblies.** CTCF sites were detected using JASPAR 2022 MA0139.1 PWM. The correlogram was clustered using Euclidean distance and Ward.D clustering. White-red gradient indicates low-to-high Jaccard overlaps. Jaccard values are shown in the corresponding cells.
 
 ```{r echo=FALSE}
 knitr::include_graphics("man/figures/Figure_liftOverJaccard.png")
@@ -244,55 +239,43 @@ knitr::include_graphics("man/figures/Figure_liftOverJaccard.png")
 Our results suggest that liftOver is a viable alternative to obtain CTCF genomic
 annotations for different genome assemblies. We provide 
 [CTCFBSDB](https://insulatordb.uthsc.edu/) data converted to hg19 and hg38 
-genome assemblies.
+(human), mm9 and mm10 (mouse) genome assemblies.
 
-# CTCF Position Weight Matrices
+## CTCF Position Weight Matrices
 
-**CTCF PWM information.** "Motif" - individual motif IDs or the total number of motifs per database; "Length" - motif length of the range of lengths; "URL" - direct links to motif pages. Jaspar, Hocomoco, Jolma 2013 PWMs were downloaded from the [MEME database](https://meme-suite.org/meme/doc/download.html).
+**CTCF PWM information.** "Motif" - individual motif IDs or the total number of motifs per database; "Length" - motif length or the range of lengths; "URL" - direct links to motif pages. Jaspar, Hocomoco, Jolma 2013 PWMs were downloaded from the [MEME database](https://meme-suite.org/meme/doc/download.html).
 
 ```{r echo=FALSE}
-mtx <- read.csv("man/tables/Table_PWMs.csv")
+mtx <- read.csv("man/tables/Table_PWMs.csv", check.names = FALSE)
 knitr::kable(mtx)
 ```
 
-**CTCF motif logos.** PWMs from (A) MEME, (B) CTCFBSDB, (C) CIS-BP human, and (D) CIS-BP mouse databases. Clustering and alignment of motifs was performed using the `r `BiocStyle::Biocpkg("motifStack")` R package.
+**CTCF motif logos.** PWMs from (A) MEME, (B) CTCFBSDB, (C) CIS-BP human, and (D) CIS-BP mouse databases. Clustering and alignment of motifs was performed using the `r BiocStyle::Biocpkg("motifStack")` R package.
 
 ```{r echo=FALSE}
 knitr::include_graphics("man/figures/Supplementary_Figure_1.png")
 ```
 
-See [inst/scripts/make-data.R](inst/scripts/make-data.R) how the CTCF GRanges 
+See [inst/scripts/make-data.R](https://github.com/mdozmorov/CTCF/blob/master/inst/scripts/make-data.R) how the CTCF GRanges 
 objects were created.
 
-# CTCF predicted and experimental data
+## CTCF predicted and experimental data
 
 **Predefined CTCF binding data.** "Database" - source of data; "Number" - number of binding sites; "Assembly" - genome assembly; "URL" - direct link to data download.
 
 ```{r echo=FALSE}
-mtx <- read.csv("man/tables/Table_Predefined.csv")
+mtx <- read.csv("man/tables/Table_Predefined.csv", check.names = FALSE)
 knitr::kable(mtx)
 ```
 
-# All GRanges objects included in the package
+## All GRanges objects included in the package
 
-**Summary of CTCF binding data provided in the package.** CTCF sites for each genome assembly and PWM combination were detected using FIMO. "ID" - object names formatted as `<assembly>.<database name>`; "Assembly" - genome assembly, T2T - telomere to telomere (GCA_009914755.4) genome assembly; "All (p-value threshold Xe-Y)" - the total number of CTCF binding sites in the corresponding BED file at the Xe-Y threshold; "Non-overlapping (p-value threshold Xe-Y)" - number of non-overlapping CTCF binding sites (overlapping regions are merged) at the Xe-Y threshold.
+**Summary of CTCF binding data provided in the package.** CTCF sites for each genome assembly and PWM combination were detected using FIMO. "ID" - object names formatted as `<assembly>.<database name>`; "AnnotationHub ID" - ID to retrieve the object; "Genome" - genome assembly, T2T - telomere to telomere (GCA_009914755.4) genome assembly; "All (p-value threshold Xe-Y)" - the total number of CTCF binding sites in the corresponding BED file at the Xe-Y threshold; "Non-overlapping (p-value threshold Xe-Y)" - number of non-overlapping CTCF binding sites (overlapping regions are merged) at the Xe-Y threshold.
 
 ```{r echo=FALSE}
-mtx <- read.csv("man/tables/Table_log.csv")
+mtx <- read.csv("man/tables/Table_log.csv", check.names = FALSE)
 knitr::kable(mtx)
 ```
-
-# Future development
-
-- CTCF footprinting with MNase HiChIP in K562. Short (<80bp) CTCF-protected fragments and longer (>120bp) nucleosome-protected fragments, alignment with upstream (16bp) and core (19bp) motif parts. Region Capture Micro-C in mESCs to identify CTCF-cohesin occupancy, cohesin depletion with auxin. Fully extruded loops are rare. Active chromatin impedes extrusion. Integration with other ChIP-seq and Hi-C datasets. CTCF Analyzer (with) Multinomial Estimation (CAMEL), a tool to detect significant CTCF footprints at near base-pair resolution. [GitHub](https://github.com/aryeelab/cohesin_extrusion_reproducibility) with detailed scripts for all prepeocessing and analyses. GEO [GSE285087](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE285087) PAIRS data. <details>
-    <summary>Paper</summary>
-    Sept, Corriene E., Y. Esther Tak, Viraat Goel, Mital S. Bhakta, Christian G. Cerda-Smith, Haley M. Hutchinson, Marco Blanchette, et al. “High-Resolution CTCF Footprinting Reveals Impact of Chromatin State on Cohesin Extrusion.” Nature Communications 16, no. 1 (May 15, 2025): 4506. https://doi.org/10.1038/s41467-025-57775-w.
-</details>
-
-- Divergent CTCF sites are enriched at boundaries, convergent CTCF sites mark the interior of TADs, short loops in the 5-100kb range. Good intro about TADs. CTCF orientation is not linked to the direction of transcription. Definition of eight orientation patterns. Supplementary data: Table S1 - CTCF coordinates with directionality, Table S3 - consensus CTCF coordinates. <details>
-  <summary>Paper</summary>
-  Nanni, Luca, Stefano Ceri, and Colin Logie. "Spatial patterns of CTCF sites define the anatomy of TADs and their boundaries." Genome biology 21 (2020): 1-25. https://doi.org/10.1186/s13059-020-02108-x
-</summary>
 
 ## Citation
 
@@ -303,28 +286,71 @@ run this yourself to check for any updates on how to cite __CTCF__.
 print(citation("CTCF"), bibtex = TRUE)
 ```
 
-<!--
-Please note that the `r BiocStyle::Biocpkg('CTCF')` was only made possible thanks to many other R and 
-bioinformatics software authors, which are cited either in the vignettes and/or 
-the paper(s) describing this package.
-
-## Additional references
-
-- Marina-Zárate, Ester, Ana Rodríguez-Ronchel, Manuel J. Gómez, Fátima Sánchez-Cabo, and Almudena R. Ramiro. "Low affinity CTCF binding drives transcriptional regulation whereas high affinity binding encompasses architectural functions." iScience (2023). https://doi.org/10.1016/j.isci.2023.106106
-
-## Development tools
-
-* Continuous code testing is possible thanks to [GitHub actions](https://www.tidyverse.org/blog/2020/04/usethis-1-6-0/)  through `r BiocStyle::CRANpkg('usethis')`, `r BiocStyle::CRANpkg('remotes')`, and `r BiocStyle::CRANpkg('rcmdcheck')` customized to use [Bioconductor's docker containers](https://www.bioconductor.org/help/docker/) and `r BiocStyle::Biocpkg('BiocCheck')`.
-* Code coverage assessment is possible thanks to [codecov](https://codecov.io/gh) and `r BiocStyle::CRANpkg('covr')`.
-* The [documentation website](http://mdozmorov.github.io/CTCF) is automatically updated thanks to `r BiocStyle::CRANpkg('pkgdown')`.
-* The code is styled automatically thanks to `r BiocStyle::CRANpkg('styler')`.
-* The documentation is formatted thanks to `r BiocStyle::CRANpkg('devtools')` and `r BiocStyle::CRANpkg('roxygen2')`.
-
-For more details, check the `dev` directory.
--->
-
 This package was developed using `r BiocStyle::Biocpkg('biocthis')`.
 
 ## Code of Conduct
 
-Please note that the CTCF project is released with a [Contributor Code of Conduct](http://bioconductor.org/about/code-of-conduct/). By contributing to this project, you agree to abide by its terms.
+Please note that the CTCF project is released with a [Contributor Code of Conduct](https://bioconductor.org/about/code-of-conduct/). By contributing to this project, you agree to abide by its terms.
+
+## Caveats
+
+The following issues affect the objects currently available via AnnotationHub. 
+Genomic coordinates, strands, and scores of FIMO-predicted CTCF sites, including 
+the recommended `hg38.MA0139.1` and `mm10.MA0139.1` objects, are not affected. The 
+[make-data.R](https://github.com/mdozmorov/CTCF/blob/master/inst/scripts/make-data.R) script has been corrected, the 
+AnnotationHub objects have not been updated yet. Until then, use the solutions below.
+
+- **T2T: all chromosomes are flagged as circular.** Affects all seven T2T objects 
+("AH104716" to "AH104722"). Overlapping or combining them with other T2T GRanges 
+fails with the "incompatible circularity flags" error. Coordinates are correct. 
+*Solution:* reset the flags.
+
+    ```r
+    CTCF_T2T <- ah[["AH104721"]] # T2T.MA0139.1
+    isCircular(CTCF_T2T) <- rep(FALSE, length(seqlevels(CTCF_T2T)))
+    ```
+
+- **SCREEN: start coordinates are 1 bp too low.** Affects `hg38.SCREEN.GRCh38_CTCF` 
+("AH104730") and `mm10.SCREEN.mm10_CTCF` ("AH104756"). The 0-based starts of the 
+original BED files were not converted to 1-based GRanges starts. End coordinates 
+are correct. *Solution:* shift the starts. Corrected widths range from 150 to 350 bp.
+
+    ```r
+    SCREEN_hg38 <- ah[["AH104730"]]
+    # Shift only if not corrected yet
+    if (min(width(SCREEN_hg38)) == 151) start(SCREEN_hg38) <- start(SCREEN_hg38) + 1
+    ```
+
+- **SCREEN: no orientation.** CTCF-bound cis-regulatory elements are 150-350 bp 
+regions without strand. *Solution:* overlap them with FIMO-predicted sites, e.g., 
+`hg38.MA0139.1`, and use the strand of the motifs. One element may contain several 
+motifs in different orientations, or none.
+
+- **CTCFBSDB: swapped descriptions.** AnnotationHub descriptions of the 
+`CTCFBSDB_PWM` (sites detected by FIMO) and `CTCFBSDB.CTCF_predicted` (sites 
+predicted by the database) objects are swapped for hg19 ("AH104733", "AH104734"), 
+mm10 ("AH104750", "AH104751"), and mm9 ("AH104759", "AH104760"). The mm39 
+`CTCFBSDB_PWM` object ("AH104743") is described as predicted but was detected by 
+FIMO. The data are correct. *Solution:* select objects by title, not by description.
+
+- **CTCFBSDB: predicted sites have no strand, score, or p-value.** Affects all 
+`CTCFBSDB.CTCF_predicted` objects. *Solution:* use FIMO-predicted sites, or assign 
+strand from the most significant overlapping motif. In hg38, this orients 13,187 
+out of 13,349 sites.
+
+    ```r
+    CTCF_hg38 <- ah[["AH104729"]] # hg38.MA0139.1, oriented
+    CTCFBSDB_hg38 <- ah[["AH104724"]] # hg38.CTCFBSDB.CTCF_predicted_human
+    # Remove sites fragmented by liftOver, see below
+    CTCFBSDB_hg38 <- CTCFBSDB_hg38[width(CTCFBSDB_hg38) >= 18]
+    hits <- findOverlaps(CTCFBSDB_hg38, CTCF_hg38, minoverlap = 10)
+    q <- queryHits(hits)
+    s <- subjectHits(hits)
+    best <- order(CTCF_hg38$pvalue[s])
+    best <- best[!duplicated(q[best])]
+    strand(CTCFBSDB_hg38)[q[best]] <- strand(CTCF_hg38)[s[best]]
+    ```
+
+- **CTCFBSDB: sites fragmented by liftOver.** Eight out of 13,357 ranges in 
+`hg38.CTCFBSDB.CTCF_predicted_human` ("AH104724") are shorter than 18 bp because 
+liftOver from hg18 split them. *Solution:* filter by width, as shown above.

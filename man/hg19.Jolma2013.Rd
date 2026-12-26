@@ -4,8 +4,11 @@
 \name{hg19.Jolma2013}
 \alias{hg19.Jolma2013}
 \title{hg19.Jolma2013}
+\format{
+A GRanges object, AnnotationHub ID "AH104737"
+}
 \description{
-hg19 CTCF motifs detected using PWM matrices from DOI:10.1016/j.cell.2012.12.009,
+hg19 CTCF motifs detected using PWM matrices from https://doi.org/10.1016/j.cell.2012.12.009,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.
 }
 \author{

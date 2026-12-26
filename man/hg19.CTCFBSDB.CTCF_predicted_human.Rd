@@ -4,6 +4,9 @@
 \name{hg19.CTCFBSDB.CTCF_predicted_human}
 \alias{hg19.CTCFBSDB.CTCF_predicted_human}
 \title{hg19.CTCFBSDB.CTCF_predicted_human}
+\format{
+A GRanges object, AnnotationHub ID "AH104733"
+}
 \description{
 hg19 CTCF predicted motifs from https://insulatordb.uthsc.edu/. liftOver from hg18
 }

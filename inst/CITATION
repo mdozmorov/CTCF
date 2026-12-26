@@ -1,17 +1,18 @@
-citEntry(entry="article",
-         title = "CTCF: An R/Bioconductor Data Package of Human and Mouse Ctcf Binding Sites",
-         author = personList(
-            as.person("Mikhail G. Dozmorov"),
-            as.person("Eric Davis"),
-            as.person("Wancen Mu"),
-            as.person("Stuart Lee"),
-            as.person("Tim Triche"),
-            as.person("Douglas Phanstiel"),
-            as.person("Michael Love")),
-         year = 2022,
-         journal = "Bioinformatics Advances",
-         doi = "10.1093/bioadv/vbac097",
-         textVersion =
-         paste("Dozmorov, M. G., Mu, W., Davis, E. S., Lee, S., Triche, T. J., Phanstiel, D. H., & Love, M. I.",
-               "CTCF: An R/Bioconductor Data Package of Human and Mouse Ctcf Binding Sites",
-                "Bioinformatics Advances (2022), https://doi.org/10.1093/bioadv/vbac097" ) )
+bibentry(
+    bibtype = "Article",
+    title = "CTCF: an R/Bioconductor data package of human and mouse CTCF binding sites",
+    author = c(
+        person("Mikhail G.", "Dozmorov"),
+        person("Wancen", "Mu"),
+        person("Eric S.", "Davis"),
+        person("Stuart", "Lee"),
+        person("Timothy J.", "Triche"),
+        person("Douglas H.", "Phanstiel"),
+        person("Michael I.", "Love")),
+    journal = "Bioinformatics Advances",
+    year = "2022",
+    volume = "2",
+    number = "1",
+    pages = "vbac097",
+    doi = "10.1093/bioadv/vbac097"
+)

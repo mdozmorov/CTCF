@@ -4,8 +4,11 @@
 \name{T2T.MA0139.1}
 \alias{T2T.MA0139.1}
 \title{T2T.MA0139.1}
+\format{
+A GRanges object, AnnotationHub ID "AH104721"
+}
 \description{
-T2T CTCF motifs detected using MA0139.1 PWM matrix from https://jaspar.genereg.net/,
+T2T CTCF motifs detected using MA0139.1 PWM matrix from https://jaspar.elixir.no/,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.
 }
 \author{

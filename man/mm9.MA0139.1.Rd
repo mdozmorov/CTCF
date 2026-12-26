@@ -4,8 +4,11 @@
 \name{mm9.MA0139.1}
 \alias{mm9.MA0139.1}
 \title{mm9.MA0139.1}
+\format{
+A GRanges object, AnnotationHub ID "AH104764"
+}
 \description{
-mm9 CTCF motifs detected using MA0139.1 PWM matrix from https://jaspar.genereg.net/,
+mm9 CTCF motifs detected using MA0139.1 PWM matrix from https://jaspar.elixir.no/,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.
 }
 \author{

@@ -4,6 +4,9 @@
 \name{mm39.CTCFBSDB_PWM}
 \alias{mm39.CTCFBSDB_PWM}
 \title{mm39.CTCFBSDB_PWM}
+\format{
+A GRanges object, AnnotationHub ID "AH104743"
+}
 \description{
 mm39 CTCF motifs detected using PWM matrices from https://insulatordb.uthsc.edu/,
 by FIMO. Filtering by p-value < 1e-6 and reducing GRanges is recommended.
