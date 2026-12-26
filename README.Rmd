@@ -39,6 +39,25 @@ experimentally defined, without orientation.
 See the [package website](https://dozmorovlab.github.io/CTCF/) for documentation 
 and [Caveats](#caveats) for known issues.
 
+<div class="pkgdown-hide">
+
+## Table of contents
+
+- [Quick start](#quick-start)
+- [Download from Zenodo](#download-from-zenodo)
+- [Installation instructions](#installation-instructions)
+- [Example](#example)
+- [liftOver of CTCF coordinates](#liftover-of-ctcf-coordinates)
+- [CTCF Position Weight Matrices](#ctcf-position-weight-matrices)
+- [CTCF predicted and experimental data](#ctcf-predicted-and-experimental-data)
+- [All GRanges objects included in the package](#all-granges-objects-included-in-the-package)
+- [CTCF resources](#ctcf-resources)
+- [Citation](#citation)
+- [Code of Conduct](#code-of-conduct)
+- [Caveats](#caveats)
+
+</div>
+
 ## Quick start
 
 ```{r quick-start, eval=FALSE}
@@ -298,13 +317,31 @@ mtx$ID <- paste0("[", mtx$ID, "](", meta$Zenodo_URL[match(mtx$ID, meta$Title)], 
 knitr::kable(mtx)
 ```
 
+## CTCF resources
+
+See [CTCF notes](https://github.com/mdozmorov/HiC_data/blob/master/CTCF/README.md) for 
+a collection of resources on finding genomic coordinates and orientation of CTCF 
+binding, including motif scanning and prediction tools, ChIP-seq data, and references.
+
 ## Citation
 
-Below is the citation output from using `citation('CTCF')` in R. Please
-run this yourself to check for any updates on how to cite __CTCF__.
+If you use CTCF, please cite:
 
-```{r 'citation', eval = requireNamespace('CTCF')}
-print(citation("CTCF"), bibtex = TRUE)
+> Dozmorov MG, Mu W, Davis ES, Lee S, Triche TJ, Phanstiel DH, Love MI. "CTCF: an R/Bioconductor data package of human and mouse CTCF binding sites." *Bioinformatics Advances* 2, no. 1 (2022): vbac097. https://doi.org/10.1093/bioadv/vbac097
+
+BibTeX entry:
+
+```bibtex
+@article{dozmorov2022ctcf,
+  title   = {{CTCF}: an {R/Bioconductor} data package of human and mouse {CTCF} binding sites},
+  author  = {Dozmorov, Mikhail G. and Mu, Wancen and Davis, Eric S. and Lee, Stuart and Triche, Timothy J. and Phanstiel, Douglas H. and Love, Michael I.},
+  journal = {Bioinformatics Advances},
+  year    = {2022},
+  volume  = {2},
+  number  = {1},
+  pages   = {vbac097},
+  doi     = {10.1093/bioadv/vbac097}
+}
 ```
 
 This package was developed using `r BiocStyle::Biocpkg('biocthis')`.

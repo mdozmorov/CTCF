@@ -30,6 +30,27 @@ include:
 See the [package website](https://dozmorovlab.github.io/CTCF/) for
 documentation and [Caveats](#caveats) for known issues.
 
+<div class="pkgdown-hide">
+
+## Table of contents
+
+- [Quick start](#quick-start)
+- [Download from Zenodo](#download-from-zenodo)
+- [Installation instructions](#installation-instructions)
+- [Example](#example)
+- [liftOver of CTCF coordinates](#liftover-of-ctcf-coordinates)
+- [CTCF Position Weight Matrices](#ctcf-position-weight-matrices)
+- [CTCF predicted and experimental
+  data](#ctcf-predicted-and-experimental-data)
+- [All GRanges objects included in the
+  package](#all-granges-objects-included-in-the-package)
+- [CTCF resources](#ctcf-resources)
+- [Citation](#citation)
+- [Code of Conduct](#code-of-conduct)
+- [Caveats](#caveats)
+
+</div>
+
 ## Quick start
 
 ``` r
@@ -499,32 +520,36 @@ the Xe-Y threshold.
 | AH104765 | [mm9.SwissRegulon_human_and_mouse.RData](https://zenodo.org/records/25668647/files/mm9.SwissRegulon_human_and_mouse.RData) | mm9 CTCF motifs detected using PWM matrices from <https://swissregulon.unibas.ch/sr/>, by FIMO | mm9 | Mus musculus | 10090 | SwissRegulon | 1,066,676 | 1,052,374 | 39,510 | 39,484 |
 | AH104766 | [mm8.CTCFBSDB.CTCF_predicted_mouse.RData](https://zenodo.org/records/25668647/files/mm8.CTCFBSDB.CTCF_predicted_mouse.RData) | mm8 CTCF predicted motifs from <https://insulatordb.uthsc.edu/> | mm8 | Mus musculus | 10090 | CTCFBSDB 2.0 | 5,504 | 5,493 | \- | \- |
 
+## CTCF resources
+
+See [CTCF
+notes](https://github.com/mdozmorov/HiC_data/blob/master/CTCF/README.md)
+for a collection of resources on finding genomic coordinates and
+orientation of CTCF binding, including motif scanning and prediction
+tools, ChIP-seq data, and references.
+
 ## Citation
 
-Below is the citation output from using `citation('CTCF')` in R. Please
-run this yourself to check for any updates on how to cite **CTCF**.
+If you use CTCF, please cite:
 
-``` r
-print(citation("CTCF"), bibtex = TRUE)
-#> To cite package 'CTCF' in publications use:
-#> 
-#>   Dozmorov M, Mu W, Davis E, Lee S, Triche T, Phanstiel D, Love M
-#>   (2022). "CTCF: an R/Bioconductor data package of human and mouse CTCF
-#>   binding sites." _Bioinformatics Advances_, *2*(1), vbac097.
-#>   doi:10.1093/bioadv/vbac097 <https://doi.org/10.1093/bioadv/vbac097>.
-#> 
-#> A BibTeX entry for LaTeX users is
-#> 
-#>   @Article{,
-#>     title = {CTCF: an R/Bioconductor data package of human and mouse CTCF binding sites},
-#>     author = {Mikhail G. Dozmorov and Wancen Mu and Eric S. Davis and Stuart Lee and Timothy J. Triche and Douglas H. Phanstiel and Michael I. Love},
-#>     journal = {Bioinformatics Advances},
-#>     year = {2022},
-#>     volume = {2},
-#>     number = {1},
-#>     pages = {vbac097},
-#>     doi = {10.1093/bioadv/vbac097},
-#>   }
+> Dozmorov MG, Mu W, Davis ES, Lee S, Triche TJ, Phanstiel DH, Love MI.
+> “CTCF: an R/Bioconductor data package of human and mouse CTCF binding
+> sites.” *Bioinformatics Advances* 2, no. 1 (2022): vbac097.
+> <https://doi.org/10.1093/bioadv/vbac097>
+
+BibTeX entry:
+
+``` bibtex
+@article{dozmorov2022ctcf,
+  title   = {{CTCF}: an {R/Bioconductor} data package of human and mouse {CTCF} binding sites},
+  author  = {Dozmorov, Mikhail G. and Mu, Wancen and Davis, Eric S. and Lee, Stuart and Triche, Timothy J. and Phanstiel, Douglas H. and Love, Michael I.},
+  journal = {Bioinformatics Advances},
+  year    = {2022},
+  volume  = {2},
+  number  = {1},
+  pages   = {vbac097},
+  doi     = {10.1093/bioadv/vbac097}
+}
 ```
 
 This package was developed using
