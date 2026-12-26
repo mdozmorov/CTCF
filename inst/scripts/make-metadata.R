@@ -3,15 +3,15 @@
 ### -------------------------------------------------------------------------
 ###
 
-# Original objects (2022), hosted by Bioconductor
-source_url <- "https://annotationhub.bioconductor.org/"
-location_prefix <- "https://mghp.osn.xsede.org/bir190004-bucket01/AnnotationHub/"
-
-# Corrected objects (2026), hosted on Zenodo. Bioconductor does not host new data
-# https://zenodo.org/ and records/<record ID>/files/<file name> form the download link
+# All objects are on Zenodo. https://zenodo.org/ and 
+# records/<record ID>/files/<file name> form the download link
 zenodo_record <- "25668647"
-zenodo_url <- paste0("https://doi.org/10.5281/zenodo.", zenodo_record)
 zenodo_prefix <- "https://zenodo.org/"
+source_url <- paste0("https://doi.org/10.5281/zenodo.", zenodo_record)
+
+# AnnotationHub downloads the original objects (2022) from Bioconductor, and the 
+# corrected objects (2026) from Zenodo, as Bioconductor does not host new data
+location_prefix <- "https://mghp.osn.xsede.org/bir190004-bucket01/AnnotationHub/"
 
 meta <- data.frame(
     Title = c("T2T.CIS_BP_2.00_Homo_sapiens.RData", "T2T.CTCFBSDB_PWM.RData", "T2T.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData", "T2T.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData", "T2T.Jolma2013.RData", "T2T.MA0139.1.RData", "T2T.SwissRegulon_human_and_mouse.RData", "hg38.CIS_BP_2.00_Homo_sapiens.RData", "hg38.CTCFBSDB.CTCF_predicted_human.RData", "hg38.CTCFBSDB_PWM.RData", "hg38.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData", "hg38.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData", "hg38.Jolma2013.RData", "hg38.MA0139.1.RData", "hg38.SCREEN.GRCh38_CTCF.RData", "hg38.SwissRegulon_human_and_mouse.RData", "hg19.CIS_BP_2.00_Homo_sapiens.RData", "hg19.CTCFBSDB.CTCF_predicted_human.RData", "hg19.CTCFBSDB_PWM.RData", "hg19.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData", "hg19.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData", "hg19.Jolma2013.RData", "hg19.MA0139.1.RData", "hg19.SwissRegulon_human_and_mouse.RData", "hg18.CTCFBSDB.CTCF_predicted_human.RData", "hg18.MA0139.1.RData", "mm39.CIS_BP_2.00_Mus_musculus.RData", "mm39.CTCFBSDB_PWM.RData", "mm39.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData", "mm39.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData", "mm39.Jolma2013.RData", "mm39.MA0139.1.RData", "mm39.SwissRegulon_human_and_mouse.RData", "mm10.CIS_BP_2.00_Mus_musculus.RData", "mm10.CTCFBSDB.CTCF_predicted_mouse.RData", "mm10.CTCFBSDB_PWM.RData", "mm10.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData", "mm10.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData", "mm10.Jolma2013.RData", "mm10.MA0139.1.RData", "mm10.SCREEN.mm10_CTCF.RData", "mm10.SwissRegulon_human_and_mouse.RData", "mm9.CIS_BP_2.00_Mus_musculus.RData", "mm9.CTCFBSDB.CTCF_predicted_mouse.RData", "mm9.CTCFBSDB_PWM.RData", "mm9.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData", "mm9.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData", "mm9.Jolma2013.RData", "mm9.MA0139.1.RData", "mm9.SwissRegulon_human_and_mouse.RData", "mm8.CTCFBSDB.CTCF_predicted_mouse.RData"),
@@ -83,7 +83,7 @@ meta <- data.frame(
     Notes = "",
     Location_Prefix = rep(location_prefix, 51))
 
-# Corrected versions of the T2T and SCREEN objects, added after the original ones
+# Corrected versions of the T2T and SCREEN objects. Keep them the last 9 rows
 is_t2t <- meta$Genome == "T2T"
 is_screen <- meta$DataProvider == "ENCODE SCREEN v3"
 corrected <- rbind(meta[is_t2t, ], meta[is_screen, ])
@@ -95,10 +95,12 @@ corrected$Description <- paste0(corrected$Description,
                                        ". Corrected: chromosomes are not flagged as circular",
                                        ". Corrected: 1-based start coordinates"))
 corrected$BiocVersion <- "3.25"
-corrected$SourceUrl <- zenodo_url
 corrected$SourceVersion <- "December 25 2026"
 corrected$RDataPath <- paste0("records/", zenodo_record, "/files/", corrected_file)
 corrected$Location_Prefix <- zenodo_prefix
 meta <- rbind(meta, corrected)
+
+# Direct links to download the objects from Zenodo. AnnotationHub ignores this column
+meta$Zenodo_URL <- paste0(zenodo_prefix, "records/", zenodo_record, "/files/", meta$Title)
 
 write.csv(meta, file="inst/extdata/metadata.csv", row.names=FALSE)
