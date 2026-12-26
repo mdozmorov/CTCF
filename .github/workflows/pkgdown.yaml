@@ -19,6 +19,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Used by the deploy step, not included in the container
+      - name: Install rsync
+        run: apt-get update && apt-get install -y rsync
+
       - name: Install dependencies
         run: |
           if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
