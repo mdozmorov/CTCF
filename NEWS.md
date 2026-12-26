@@ -1,3 +1,8 @@
+# CTCF 0.99.17 (2026-12-26)
+- Corrected T2T and SCREEN objects (9 files) deposited on Zenodo,
+  doi:10.5281/zenodo.25668647, and linked in the README, section "Caveats"
+- Add the corrected objects and the `Location_Prefix` column to `metadata.csv`
+
 # CTCF 0.99.16 (2026-12-25)
 - Fix vignette build in Bioconductor 3.24 and later, remove the `%>%` pipe
 

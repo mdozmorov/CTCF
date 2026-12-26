@@ -53,7 +53,8 @@ sequence.
 
 Known issues with the T2T, SCREEN, and CTCFBSDB objects, and their solutions, are
 described in the [Caveats](https://github.com/mdozmorov/CTCF#caveats) section of
-the GitHub README.
+the GitHub README. Corrected T2T and SCREEN objects are available on Zenodo, 
+[doi:10.5281/zenodo.25668647](https://doi.org/10.5281/zenodo.25668647).
 
 ## Installation instructions
 

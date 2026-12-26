@@ -1,6 +1,6 @@
 Package: CTCF
 Title: Genomic coordinates of CTCF binding sites, with orientation
-Version: 0.99.16
+Version: 0.99.17
 Authors@R: c(
     person(given = "Mikhail",
            family = "Dozmorov",

@@ -294,16 +294,40 @@ Please note that the CTCF project is released with a [Contributor Code of Conduc
 
 ## Caveats
 
-The following issues affect the objects currently available via AnnotationHub. 
+The following issues affect the original objects, "AH104716" to "AH104766". 
 Genomic coordinates, strands, and scores of FIMO-predicted CTCF sites, including 
-the recommended `hg38.MA0139.1` and `mm10.MA0139.1` objects, are not affected. The 
-[make-data.R](https://github.com/mdozmorov/CTCF/blob/master/inst/scripts/make-data.R) script has been corrected, the 
-AnnotationHub objects have not been updated yet. Until then, use the solutions below.
+the recommended `hg38.MA0139.1` and `mm10.MA0139.1` objects, are not affected. 
+
+Corrected versions of the seven T2T and two SCREEN objects are available on Zenodo, 
+[doi:10.5281/zenodo.25668647](https://doi.org/10.5281/zenodo.25668647). They are not in 
+AnnotationHub yet. To use a corrected object, download and load it:
+
+```r
+# Corrected T2T.MA0139.1
+url <- "https://zenodo.org/records/25668647/files/T2T.MA0139.1.corrected.RData"
+rdata_file <- file.path(tempdir(), basename(url))
+download.file(url, rdata_file, mode = "wb")
+CTCF_T2T <- get(load(rdata_file))
+```
+
+| Corrected object | Replaces | Size |
+|---|---|---:|
+| [T2T.CIS_BP_2.00_Homo_sapiens](https://zenodo.org/records/25668647/files/T2T.CIS_BP_2.00_Homo_sapiens.corrected.RData) | AH104716 | 835 MB |
+| [T2T.CTCFBSDB_PWM](https://zenodo.org/records/25668647/files/T2T.CTCFBSDB_PWM.corrected.RData) | AH104717 | 79 MB |
+| [T2T.HOCOMOCOv11_core_HUMAN_mono_meme_format](https://zenodo.org/records/25668647/files/T2T.HOCOMOCOv11_core_HUMAN_mono_meme_format.corrected.RData) | AH104718 | 13 MB |
+| [T2T.JASPAR2022_CORE_vertebrates_non_redundant_v2](https://zenodo.org/records/25668647/files/T2T.JASPAR2022_CORE_vertebrates_non_redundant_v2.corrected.RData) | AH104719 | 61 MB |
+| [T2T.Jolma2013](https://zenodo.org/records/25668647/files/T2T.Jolma2013.corrected.RData) | AH104720 | 4 MB |
+| [T2T.MA0139.1](https://zenodo.org/records/25668647/files/T2T.MA0139.1.corrected.RData) | AH104721 | 13 MB |
+| [T2T.SwissRegulon_human_and_mouse](https://zenodo.org/records/25668647/files/T2T.SwissRegulon_human_and_mouse.corrected.RData) | AH104722 | 16 MB |
+| [hg38.SCREEN.GRCh38_CTCF](https://zenodo.org/records/25668647/files/hg38.SCREEN.GRCh38_CTCF.corrected.RData) | AH104730 | 5 MB |
+| [mm10.SCREEN.mm10_CTCF](https://zenodo.org/records/25668647/files/mm10.SCREEN.mm10_CTCF.corrected.RData) | AH104756 | 1 MB |
+
+Alternatively, fix the AnnotationHub objects as shown below.
 
 - **T2T: all chromosomes are flagged as circular.** Affects all seven T2T objects 
 ("AH104716" to "AH104722"). Overlapping or combining them with other T2T GRanges 
 fails with the "incompatible circularity flags" error. Coordinates are correct. 
-*Solution:* reset the flags.
+*Solution:* use the corrected objects from Zenodo, or reset the flags.
 
     ```r
     CTCF_T2T <- ah[["AH104721"]] # T2T.MA0139.1
@@ -313,7 +337,8 @@ fails with the "incompatible circularity flags" error. Coordinates are correct.
 - **SCREEN: start coordinates are 1 bp too low.** Affects `hg38.SCREEN.GRCh38_CTCF` 
 ("AH104730") and `mm10.SCREEN.mm10_CTCF` ("AH104756"). The 0-based starts of the 
 original BED files were not converted to 1-based GRanges starts. End coordinates 
-are correct. *Solution:* shift the starts. Corrected widths range from 150 to 350 bp.
+are correct. *Solution:* use the corrected objects from Zenodo, or shift the starts. 
+Corrected widths range from 150 to 350 bp.
 
     ```r
     SCREEN_hg38 <- ah[["AH104730"]]
